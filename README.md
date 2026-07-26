@@ -120,17 +120,17 @@ Since CartShare is a static front-end app, you can run it locally without any bu
 ---
 
 ## 📸 Screenshots
- 
 <table>
   <tr>
-    <td align="center"><b>Home</b><br><img src="assets/screen/Home.png" width="400"/></td>
-    <td align="center"><b>Room Management</b><br><img src="assets/screen/Room.png" width="400"/></td>
+    <td align="center"><b>Home</b><br><img src="assets/screen/home.png" width="400"/></td>
+    <td align="center"><b>Room Management</b><br><img src="assets/screen/room.png" width="400"/></td>
   </tr>
   <tr>
-    <td align="center"><b>Cart</b><br><img src="assets/screen/Cart.png" width="400"/></td>
-    <td align="center"><b>Receipt</b><br><img src="assets/screen/Receipt.png" width="400"/></td>
+    <td align="center"><b>Cart</b><br><img src="assets/screen/cart.png" width="400"/></td>
+    <td align="center"><b>Receipt</b><br><img src="assets/screen/receipt.png" width="400"/></td>
   </tr>
 </table>
+
 ---
 
 ## 📌Future Improvements
