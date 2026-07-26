@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CartShare | Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+
+                <i class="bi bi-cart4"></i>
+
+                CartShare
+
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbar">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+
+                        <span class="nav-link text-white">
+
+                            Welcome,
+
+                            <strong id="username">
+
+                                User
+
+                            </strong>
+
+                        </span>
+
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+
+                        <button class="btn btn-light btn-sm" id="logoutBtn">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            Logout
+
+                        </button>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="dashboard-header py-4">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h2 class="fw-bold">
+
+                        Dashboard
+
+                    </h2>
+
+                    <p class="text-muted">
+
+                        Manage your shopping rooms, shared cart and activity.
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end">
+
+                    <span class="badge bg-success fs-6">
+
+                        Logged In
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= STATISTICS ================= -->
+
+    <section class="statistics">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- Members -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card stat-card">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-people-fill stat-icon text-primary"></i>
+
+                            <h2 id="memberCount">
+
+                                0
+
+                            </h2>
+
+                            <p>
+
+                                Room Members
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Items -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card stat-card">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-cart-check-fill stat-icon text-success"></i>
+
+                            <h2 id="itemCount">
+
+                                0
+
+                            </h2>
+
+                            <p>
+
+                                Cart Items
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Total -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card stat-card">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-currency-rupee stat-icon text-warning"></i>
+
+                            <h2>
+
+                                ₹<span id="totalPrice">
+
+                                    0
+
+                                </span>
+
+                            </h2>
+
+                            <p>
+
+                                Total Amount
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Room -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="card stat-card">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-house-door-fill stat-icon text-danger"></i>
+
+                            <h5 id="roomCode">
+
+                                Not Joined
+
+                            </h5>
+
+                            <p>
+
+                                Current Room
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ROOM SECTION ================= -->
+
+    <section class="room-section py-5">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- Create Room -->
+
+                <div class="col-lg-6">
+
+                    <div class="card h-100">
+
+                        <div class="card-body">
+
+                            <h3>
+
+                                Create Room
+
+                            </h3>
+
+                            <p class="text-muted">
+
+                                Create a new shopping room and invite your friends.
+
+                            </p>
+
+                            <button
+                                class="btn btn-primary w-100"
+                                id="createRoomBtn">
+
+                                <i class="bi bi-plus-circle-fill"></i>
+
+                                Create New Room
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Join Room -->
+
+                <div class="col-lg-6">
+
+                    <div class="card h-100">
+
+                        <div class="card-body">
+
+                            <h3>
+
+                                Join Room
+
+                            </h3>
+
+                            <p class="text-muted">
+
+                                Join an existing room using a room code.
+
+                            </p>
+
+                            <input
+                                type="text"
+                                class="form-control mb-3"
+                                id="joinRoomCode"
+                                placeholder="Enter Room Code">
+
+                            <button
+                                class="btn btn-success w-100"
+                                id="joinRoomBtn">
+
+                                <i class="bi bi-box-arrow-in-right"></i>
+
+                                Join Room
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CURRENT ROOM DETAILS ================= -->
+
+    <section class="current-room pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4 class="mb-0">
+
+                        Current Room Details
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered">
+
+                            <tbody>
+
+                                <tr>
+
+                                    <th width="30%">
+
+                                        Room Code
+
+                                    </th>
+
+                                    <td id="currentRoomCode">
+
+                                        -
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Created By
+
+                                    </th>
+
+                                    <td id="createdBy">
+
+                                        -
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Total Members
+
+                                    </th>
+
+                                    <td id="totalMembers">
+
+                                        0
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Status
+
+                                    </th>
+
+                                    <td>
+
+                                        <span
+                                            class="badge bg-danger"
+                                            id="roomStatus">
+
+                                            Offline
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CART PREVIEW ================= -->
+
+    <section class="cart-preview pb-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-8">
+
+                    <div class="card">
+
+                        <div class="card-header d-flex justify-content-between align-items-center">
+
+                            <h4 class="mb-0">
+
+                                Recent Cart Items
+
+                            </h4>
+
+                            <a href="cart.html" class="btn btn-primary">
+
+                                <i class="bi bi-cart-fill"></i>
+
+                                Open Cart
+
+                            </a>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover align-middle">
+
+                                    <thead class="table-light">
+
+                                        <tr>
+
+                                            <th>#</th>
+
+                                            <th>Product</th>
+
+                                            <th>Category</th>
+
+                                            <th>Qty</th>
+
+                                            <th>Price</th>
+
+                                            <th>Total</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="cartTable">
+
+                                        <tr>
+
+                                            <td colspan="6" class="text-center text-muted">
+
+                                                No Products Added
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Activity -->
+
+                <div class="col-lg-4">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h4 class="mb-0">
+
+                                Recent Activity
+
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <ul class="list-group" id="activityList">
+
+                                <li class="list-group-item">
+
+                                    No Activity Yet
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= DELIVERY PROGRESS ================= -->
+
+    <section class="delivery-section pb-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-6">
+
+                    <div class="card h-100">
+
+                        <div class="card-header">
+
+                            <h4 class="mb-0">
+
+                                Free Delivery Progress
+
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <p>
+
+                                Spend <strong>₹75</strong> to unlock free delivery.
+
+                            </p>
+
+                            <div class="progress mb-3" style="height:25px;">
+
+                                <div
+                                    class="progress-bar progress-bar-striped progress-bar-animated"
+                                    id="deliveryProgress"
+                                    role="progressbar"
+                                    style="width:0%;">
+
+                                    0%
+
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+
+                                <span>
+
+                                    Current Total
+
+                                </span>
+
+                                <strong>
+
+                                    ₹<span id="currentTotal">
+
+                                        0.00
+
+                                    </span>
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Notifications -->
+
+                <div class="col-lg-6">
+
+                    <div class="card h-100">
+
+                        <div class="card-header">
+
+                            <h4 class="mb-0">
+
+                                Notifications
+
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div id="notificationArea">
+
+                                <div class="alert alert-info">
+
+                                    Welcome to CartShare.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= QUICK ACTIONS ================= -->
+
+    <section class="quick-actions pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+
+                        Quick Actions
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3">
+
+                            <a href="cart.html"
+                                class="btn btn-success w-100">
+
+                                <i class="bi bi-plus-circle"></i>
+
+                                Add Item
+
+                            </a>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <a href="receipt.html"
+                                class="btn btn-warning w-100">
+
+                                <i class="bi bi-receipt"></i>
+
+                                Receipt
+
+                            </a>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <button
+                                class="btn btn-info w-100"
+                                id="refreshBtn">
+
+                                <i class="bi bi-arrow-clockwise"></i>
+
+                                Refresh
+
+                            </button>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <button
+                                class="btn btn-danger w-100"
+                                id="leaveRoomBtn">
+
+                                <i class="bi bi-box-arrow-left"></i>
+
+                                Leave Room
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ROOM MEMBERS ================= -->
+
+    <section class="room-members pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+
+                        Room Members
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row" id="memberContainer">
+
+                        <div class="col-md-3 mb-3">
+
+                            <div class="card text-center">
+
+                                <div class="card-body">
+
+                                    <i class="bi bi-person-circle display-4 text-primary"></i>
+
+                                    <h6 class="mt-3">
+
+                                        No Members
+
+                                    </h6>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= RECENT ROOM SUMMARY ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-4">
+
+                    <div class="card h-100">
+
+                        <div class="card-header">
+
+                            <h5 class="mb-0">
+
+                                Shopping Summary
+
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <ul class="list-group">
+
+                                <li class="list-group-item d-flex justify-content-between">
+
+                                    <span>Total Products</span>
+
+                                    <strong id="summaryProducts">
+
+                                        0
+
+                                    </strong>
+
+                                </li>
+
+                                <li class="list-group-item d-flex justify-content-between">
+
+                                    <span>Total Quantity</span>
+
+                                    <strong id="summaryQuantity">
+
+                                        0
+
+                                    </strong>
+
+                                </li>
+
+                                <li class="list-group-item d-flex justify-content-between">
+
+                                    <span>Total Cost</span>
+
+                                    <strong>
+
+                                        ₹<span id="summaryCost">
+
+                                            0.00
+
+                                        </span>
+
+                                    </strong>
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="card h-100">
+
+                        <div class="card-header">
+
+                            <h5 class="mb-0">
+
+                                Room Status
+
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <p>
+
+                                <strong>Room Code :</strong>
+
+                                <span id="roomCodeText">
+
+                                    --
+
+                                </span>
+
+                            </p>
+
+                            <p>
+
+                                <strong>Created By :</strong>
+
+                                <span id="createdByText">
+
+                                    --
+
+                                </span>
+
+                            </p>
+
+                            <p>
+
+                                <strong>Members :</strong>
+
+                                <span id="memberCountText">
+
+                                    0
+
+                                </span>
+
+                            </p>
+
+                            <p>
+
+                                <strong>Status :</strong>
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="card h-100">
+
+                        <div class="card-header">
+
+                            <h5 class="mb-0">
+
+                                Tips
+
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <ul>
+
+                                <li>Create a room before adding items.</li>
+
+                                <li>Invite friends using the room code.</li>
+
+                                <li>Track shopping together.</li>
+
+                                <li>Generate the receipt after shopping.</li>
+
+                                <li>Reach ₹75 for free delivery.</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Toast -->
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+        <div id="liveToast"
+
+            class="toast"
+
+            role="alert"
+
+            aria-live="assertive"
+
+            aria-atomic="true">
+
+            <div class="toast-header">
+
+                <i class="bi bi-bell-fill text-primary me-2"></i>
+
+                <strong class="me-auto">
+
+                    CartShare
+
+                </strong>
+
+                <button
+
+                    type="button"
+
+                    class="btn-close"
+
+                    data-bs-dismiss="toast">
+
+                </button>
+
+            </div>
+
+            <div class="toast-body"
+
+                id="toastMessage">
+
+                Welcome to CartShare.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Loading Spinner -->
+
+    <div class="modal fade"
+
+        id="loadingModal"
+
+        tabindex="-1"
+
+        data-bs-backdrop="static"
+
+        data-bs-keyboard="false">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-body text-center py-5">
+
+                    <div class="spinner-border text-primary mb-3">
+
+                    </div>
+
+                    <h5>
+
+                        Loading Dashboard...
+
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer class="bg-dark text-white mt-5">
+
+        <div class="container py-4">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <h4>
+
+                        CartShare
+
+                    </h4>
+
+                    <p>
+
+                        Collaborative Shopping Platform
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-md-end">
+
+                    <p>
+
+                        © 2026 CartShare
+
+                    </p>
+
+                    <p>
+
+                        Shop Together. Save Together. 🛒
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Dashboard JS -->
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

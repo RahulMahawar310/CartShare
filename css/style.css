@@ -1,0 +1,158 @@
+/* ==========================================================
+   style.css
+   Global styles shared across every CartShare page
+   ========================================================== */
+
+:root {
+    --cs-primary: #0d6efd;
+    --cs-success: #198754;
+    --cs-warning: #ffc107;
+    --cs-danger: #dc3545;
+    --cs-bg: #f5f7fb;
+    --cs-radius: 15px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cs-bg);
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color: #212529;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: .5px;
+}
+
+.navbar-brand i {
+    margin-right: 6px;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+.navbar .nav-link.active {
+    color: #fff;
+    font-weight: 700;
+    border-bottom: 2px solid #fff;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    border: none;
+    border-radius: var(--cs-radius);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+}
+
+.card-header {
+    border-radius: var(--cs-radius) var(--cs-radius) 0 0 !important;
+    font-weight: 600;
+}
+
+.card:hover {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-lg {
+    border-radius: 12px;
+}
+
+/* ---------- Section headings ---------- */
+
+.section-title {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ---------- Badges ---------- */
+
+.badge {
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+/* ---------- Tables ---------- */
+
+.table th {
+    font-weight: 600;
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+}
+
+/* ---------- Loading Modal ---------- */
+
+.modal-content {
+    border-radius: var(--cs-radius);
+    border: none;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    font-size: .95rem;
+}
+
+footer h4 {
+    font-weight: 700;
+}
+
+footer p {
+    margin-bottom: 4px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Scrollbar (subtle polish) ---------- */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c7d0dd;
+    border-radius: 10px;
+}
+
+/* ---------- Utility ---------- */
+
+.text-muted-light {
+    color: #8a94a6 !important;
+}
+
+@media (max-width: 767px) {
+    .navbar .nav-item {
+        margin-bottom: 4px;
+    }
+}

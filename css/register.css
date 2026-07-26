@@ -1,0 +1,54 @@
+/* ==========================================================
+   register.css
+   Styles specific to register.html
+   ========================================================== */
+
+.register-section {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #eaf1ff 0%, #f5f7fb 100%);
+}
+
+.register-section .card {
+    border-radius: 18px;
+}
+
+.register-section .display-1 {
+    font-size: 4rem;
+}
+
+.register-section .form-label {
+    font-weight: 500;
+}
+
+.register-section .input-group-text {
+    background-color: #f0f3f9;
+    border-right: none;
+}
+
+.register-section .input-group .form-control {
+    border-left: none;
+}
+
+.register-section .input-group .form-control:focus {
+    box-shadow: none;
+    border-color: #ced4da;
+}
+
+.register-section .input-group:focus-within .input-group-text {
+    border-color: var(--cs-primary);
+}
+
+.register-section .form-check-label {
+    font-size: .9rem;
+    color: #5a6472;
+}
+
+.register-section .btn-primary {
+    border-radius: 12px;
+}
+
+.register-section a {
+    color: var(--cs-primary);
+}

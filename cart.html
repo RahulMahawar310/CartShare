@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CartShare | Shopping Cart</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+
+                <i class="bi bi-cart4"></i>
+
+                CartShare
+
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbar">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="dashboard.html">
+
+                            Dashboard
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="room.html">
+
+                            Room
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link active" href="cart.html">
+
+                            Cart
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="receipt.html">
+
+                            Receipt
+
+                        </a>
+
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+
+                        <button class="btn btn-light btn-sm" id="logoutBtn">
+
+                            <i class="bi bi-box-arrow-right"></i>
+
+                            Logout
+
+                        </button>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= PAGE TITLE ================= -->
+
+    <section class="py-4">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-8">
+
+                    <h2 class="fw-bold">
+
+                        Shopping Cart
+
+                    </h2>
+
+                    <p class="text-muted">
+
+                        Manage your shared shopping items.
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end">
+
+                    <span class="badge bg-success fs-6">
+
+                        Shared Cart
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ADD PRODUCT ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4 class="mb-0">
+
+                        Add New Product
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form id="productForm">
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+
+                                    Product Name
+
+                                </label>
+
+                                <input type="text" class="form-control" id="productName"
+                                    placeholder="Enter Product Name" required>
+
+                            </div>
+
+                            <div class="col-md-2 mb-3">
+
+                                <label class="form-label">
+
+                                    Category
+
+                                </label>
+
+                                <select class="form-select" id="category">
+
+                                    <option>Groceries</option>
+
+                                    <option>Vegetables</option>
+
+                                    <option>Fruits</option>
+
+                                    <option>Dairy</option>
+
+                                    <option>Beverages</option>
+
+                                    <option>Snacks</option>
+
+                                    <option>Personal Care</option>
+
+                                    <option>Other</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-2 mb-3">
+
+                                <label class="form-label">
+
+                                    Quantity
+
+                                </label>
+
+                                <input type="number" class="form-control" id="quantity" min="1" value="1">
+
+                            </div>
+
+                            <div class="col-md-2 mb-3">
+
+                                <label class="form-label">
+
+                                    Price (₹)
+
+                                </label>
+
+                                <input type="number" class="form-control" id="price" placeholder="0.00">
+
+                            </div>
+
+                            <div class="col-md-2 mb-3 d-grid">
+
+                                <label class="form-label">
+
+                                    &nbsp;
+
+                                </label>
+
+                                <button type="submit" class="btn btn-primary">
+
+                                    <i class="bi bi-plus-circle-fill"></i>
+
+                                    Add
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SEARCH & FILTER ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+
+                        Search Products
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <input type="text" class="form-control" id="searchProduct" placeholder="Search product...">
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <select class="form-select" id="filterCategory">
+
+                                <option value="All">
+
+                                    All Categories
+
+                                </option>
+
+                                <option>
+
+                                    Groceries
+
+                                </option>
+
+                                <option>
+
+                                    Vegetables
+
+                                </option>
+
+                                <option>
+
+                                    Fruits
+
+                                </option>
+
+                                <option>
+
+                                    Dairy
+
+                                </option>
+
+                                <option>
+
+                                    Beverages
+
+                                </option>
+
+                                <option>
+
+                                    Snacks
+
+                                </option>
+
+                                <option>
+
+                                    Personal Care
+
+                                </option>
+
+                                <option>
+
+                                    Other
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-2 mb-3 d-grid">
+
+                            <button class="btn btn-secondary" id="clearFilterBtn">
+
+                                <i class="bi bi-x-circle"></i>
+
+                                Clear
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= PRODUCT TABLE ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <h4 class="mb-0">
+
+                        Shopping Cart Items
+
+                    </h4>
+
+                    <span class="badge bg-primary" id="cartItemCount">
+
+                        0 Items
+
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th>#</th>
+
+                                    <th>Product</th>
+
+                                    <th>Category</th>
+
+                                    <th>Price (₹)</th>
+
+                                    <th>Quantity</th>
+
+                                    <th>Total (₹)</th>
+
+                                    <th>Added By</th>
+
+                                    <th>Actions</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="cartTableBody">
+
+                                <tr>
+
+                                    <td colspan="8" class="text-center text-muted py-4">
+
+                                        No products available.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CART STATISTICS ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+
+                    <div class="card text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-cart-fill fs-1 text-primary"></i>
+
+                            <h3 id="totalProducts">
+
+                                0
+
+                            </h3>
+
+                            <p class="mb-0">
+
+                                Products
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-box-seam fs-1 text-success"></i>
+
+                            <h3 id="totalQuantity">
+
+                                0
+
+                            </h3>
+
+                            <p class="mb-0">
+
+                                Quantity
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-currency-rupee fs-1 text-warning"></i>
+
+                            <h3>
+
+                                ₹<span id="grandTotal">
+
+                                    0.00
+
+                                </span>
+
+                            </h3>
+
+                            <p class="mb-0">
+
+                                Grand Total
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card text-center">
+
+                        <div class="card-body">
+
+                            <i class="bi bi-truck fs-1 text-danger"></i>
+
+                            <h3 id="deliveryStatus">
+
+                                No
+
+                            </h3>
+
+                            <p class="mb-0">
+
+                                Free Delivery
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= QUICK ACTIONS ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+
+                        Quick Actions
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-3">
+
+                            <button class="btn btn-success w-100" id="addSampleBtn">
+
+                                <i class="bi bi-plus-circle"></i>
+
+                                Sample Items
+
+                            </button>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <button class="btn btn-warning w-100" id="clearCartBtn">
+
+                                <i class="bi bi-trash"></i>
+
+                                Clear Cart
+
+                            </button>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <button class="btn btn-info w-100" id="refreshCartBtn">
+
+                                <i class="bi bi-arrow-clockwise"></i>
+
+                                Refresh
+
+                            </button>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <a href="receipt.html" class="btn btn-primary w-100">
+
+                                <i class="bi bi-receipt"></i>
+
+                                Checkout
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= DELIVERY PROGRESS ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <!-- Delivery Progress -->
+
+                <div class="col-lg-6">
+
+                    <div class="card h-100">
+
+                        <div class="card-header">
+
+                            <h4 class="mb-0">
+
+                                Free Delivery Progress
+
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <p>
+
+                                Spend <strong>₹75</strong> to unlock free delivery.
+
+                            </p>
+
+                            <div class="progress mb-3" style="height:25px;">
+
+                                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                                    id="deliveryProgress" role="progressbar" style="width:0%;">
+
+                                    0%
+
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+
+                                <span>
+
+                                    Current Total
+
+                                </span>
+
+                                <strong>
+
+                                    ₹<span id="currentAmount">
+
+                                        0.00
+
+                                    </span>
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Order Summary -->
+
+                <div class="col-lg-6">
+
+                    <div class="card h-100">
+
+                        <div class="card-header">
+
+                            <h4 class="mb-0">
+
+                                Order Summary
+
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <table class="table">
+
+                                <tr>
+
+                                    <th>
+
+                                        Products
+
+                                    </th>
+
+                                    <td id="summaryProducts">
+
+                                        0
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Quantity
+
+                                    </th>
+
+                                    <td id="summaryQuantity">
+
+                                        0
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Subtotal
+
+                                    </th>
+
+                                    <td>
+
+                                        ₹<span id="summarySubtotal">
+
+                                            0.00
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>
+
+                                        Delivery
+
+                                    </th>
+
+                                    <td id="deliveryCharge">
+
+                                        ₹5.00
+
+                                    </td>
+
+                                </tr>
+
+                                <tr class="table-primary">
+
+                                    <th>
+
+                                        Total
+
+                                    </th>
+
+                                    <th>
+
+                                        ₹<span id="finalTotal">
+
+                                            0.00
+
+                                        </span>
+
+                                    </th>
+
+                                </tr>
+
+                            </table>
+
+                            <div class="d-grid">
+
+                                <a href="receipt.html" class="btn btn-success btn-lg">
+
+                                    <i class="bi bi-credit-card"></i>
+
+                                    Proceed to Checkout
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= RECENT ACTIVITY ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h4 class="mb-0">
+
+                                Recent Activity
+
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <ul class="list-group" id="activityList">
+
+                                <li class="list-group-item">
+
+                                    No recent activity.
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h4 class="mb-0">
+
+                                Notifications
+
+                            </h4>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <div id="notificationArea">
+
+                                <div class="alert alert-info">
+
+                                    Welcome to your shared shopping cart.
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SHOPPING TIPS ================= -->
+
+    <section class="pb-5">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h4 class="mb-0">
+
+                        Shopping Tips
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <ul>
+
+                                <li>Compare prices before adding items.</li>
+
+                                <li>Review your quantity carefully.</li>
+
+                                <li>Keep track of the shared budget.</li>
+
+                                <li>Remove duplicate products.</li>
+
+                            </ul>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <ul>
+
+                                <li>Reach ₹75 to unlock free delivery.</li>
+
+                                <li>Checkout only after everyone finishes shopping.</li>
+
+                                <li>Print the receipt after payment.</li>
+
+                                <li>Refresh the cart to see latest changes.</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= EDIT PRODUCT MODAL ================= -->
+
+    <div class="modal fade" id="editProductModal" tabindex="-1">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+
+                        Edit Product
+
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <form id="editProductForm">
+
+                        <input type="hidden" id="editIndex">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Product Name
+
+                            </label>
+
+                            <input type="text" class="form-control" id="editProductName">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Category
+
+                            </label>
+
+                            <select class="form-select" id="editCategory">
+
+                                <option>Groceries</option>
+                                <option>Vegetables</option>
+                                <option>Fruits</option>
+                                <option>Dairy</option>
+                                <option>Beverages</option>
+                                <option>Snacks</option>
+                                <option>Personal Care</option>
+                                <option>Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+
+                                        Quantity
+
+                                    </label>
+
+                                    <input type="number" class="form-control" id="editQuantity">
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+
+                                        Price (₹)
+
+                                    </label>
+
+                                    <input type="number" class="form-control" id="editPrice">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button class="btn btn-primary" id="saveProductBtn">
+
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= DELETE MODAL ================= -->
+
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header bg-danger text-white">
+
+                    <h5 class="modal-title">
+
+                        Delete Product
+
+                    </h5>
+
+                    <button class="btn-close btn-close-white" data-bs-dismiss="modal">
+
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p>
+
+                        Are you sure you want to remove this product?
+
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">
+
+                        Cancel
+
+                    </button>
+
+                    <button class="btn btn-danger" id="confirmDeleteBtn">
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+
+        <div class="toast" id="liveToast">
+
+            <div class="toast-header">
+
+                <i class="bi bi-cart-check-fill text-success me-2"></i>
+
+                <strong class="me-auto">
+
+                    CartShare
+
+                </strong>
+
+                <button class="btn-close" data-bs-dismiss="toast">
+
+                </button>
+
+            </div>
+
+            <div class="toast-body" id="toastMessage">
+
+                Action completed successfully.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= LOADING MODAL ================= -->
+
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-body text-center py-5">
+
+                    <div class="spinner-border text-primary mb-3">
+
+                    </div>
+
+                    <h5>
+
+                        Loading Cart...
+
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-dark text-white mt-5">
+
+        <div class="container py-4">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <h4>
+
+                        CartShare
+
+                    </h4>
+
+                    <p>
+
+                        Collaborative Shopping Platform
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-md-end">
+
+                    <p> © 2026 CartShare</p>
+
+                    <p>
+
+                        Shop Together. Save Together. 🛒
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Cart JavaScript -->
+
+    <script src="js/cart.js"></script>
+
+</body>
+
+</html>

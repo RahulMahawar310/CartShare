@@ -1,0 +1,75 @@
+/* ==========================================================
+   cart.css
+   Styles specific to cart.html
+   ========================================================== */
+
+/* ---------- Add product form ---------- */
+
+#productForm .form-label {
+    font-weight: 500;
+    font-size: .9rem;
+}
+
+#productForm .btn-primary {
+    width: 100%;
+}
+
+/* ---------- Search & filter ---------- */
+
+#searchProduct:focus,
+#filterCategory:focus {
+    border-color: var(--cs-primary);
+    box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+}
+
+/* ---------- Product table ---------- */
+
+#cartTableBody tr:hover {
+    background-color: rgba(13, 110, 253, 0.04);
+}
+
+#cartItemCount {
+    font-size: .85rem;
+    padding: 6px 14px;
+}
+
+/* ---------- Cart statistics ---------- */
+
+.card.text-center i {
+    margin-bottom: 8px;
+}
+
+/* ---------- Delivery progress ---------- */
+
+.progress {
+    border-radius: 20px;
+    background-color: #eef1f6;
+}
+
+.progress-bar {
+    background-color: var(--cs-success);
+    font-weight: 600;
+}
+
+/* ---------- Order summary ---------- */
+
+.table-primary th {
+    font-size: 1.05rem;
+}
+
+/* ---------- Shopping tips ---------- */
+
+.card-body ul li {
+    margin-bottom: 6px;
+}
+
+/* ---------- Modals ---------- */
+
+#editProductModal .modal-header,
+#deleteModal .modal-header {
+    border-bottom: none;
+}
+
+#deleteModal .modal-header {
+    border-radius: var(--cs-radius) var(--cs-radius) 0 0;
+}

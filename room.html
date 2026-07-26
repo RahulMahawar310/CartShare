@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CartShare | Room</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/room.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold"
+href="dashboard.html">
+
+<i class="bi bi-cart4"></i>
+
+CartShare
+
+</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbar">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse"
+id="navbar">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link"
+href="dashboard.html">
+
+Dashboard
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link active"
+href="room.html">
+
+Room
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+href="cart.html">
+
+Cart
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link"
+href="receipt.html">
+
+Receipt
+
+</a>
+
+</li>
+
+<li class="nav-item ms-lg-3">
+
+<button class="btn btn-light btn-sm"
+id="logoutBtn">
+
+<i class="bi bi-box-arrow-right"></i>
+
+Logout
+
+</button>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- ================= PAGE TITLE ================= -->
+
+<section class="py-4">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-8">
+
+<h2 class="fw-bold">
+
+Room Management
+
+</h2>
+
+<p class="text-muted">
+
+Create a shopping room or join an existing room.
+
+</p>
+
+</div>
+
+<div class="col-md-4 text-md-end">
+
+<span class="badge bg-success fs-6">
+
+Online
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= ROOM ACTIONS ================= -->
+
+<section class="pb-5">
+
+<div class="container">
+
+<div class="row g-4">
+
+<!-- Create Room -->
+
+<div class="col-lg-6">
+
+<div class="card h-100">
+
+<div class="card-header">
+
+<h4>
+
+Create Room
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Room Name
+
+</label>
+
+<input
+type="text"
+class="form-control"
+id="roomName"
+placeholder="Enter Room Name">
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Maximum Members
+
+</label>
+
+<select
+class="form-select"
+id="maxMembers">
+
+<option value="2">2 Members</option>
+
+<option value="3">3 Members</option>
+
+<option value="4">4 Members</option>
+
+<option value="5">5 Members</option>
+
+<option value="10">10 Members</option>
+
+</select>
+
+</div>
+
+<button
+class="btn btn-primary w-100"
+id="createRoomBtn">
+
+<i class="bi bi-plus-circle-fill"></i>
+
+Create Room
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Join Room -->
+
+<div class="col-lg-6">
+
+<div class="card h-100">
+
+<div class="card-header">
+
+<h4>
+
+Join Room
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Room Code
+
+</label>
+
+<input
+type="text"
+class="form-control"
+id="joinRoomCode"
+placeholder="Enter Room Code">
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Your Nickname
+
+</label>
+
+<input
+type="text"
+class="form-control"
+id="nickname"
+placeholder="Enter Nickname">
+
+</div>
+
+<button
+class="btn btn-success w-100"
+id="joinRoomBtn">
+
+<i class="bi bi-box-arrow-in-right"></i>
+
+Join Room
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= ROOM DETAILS ================= -->
+
+<section class="pb-5">
+
+<div class="container">
+
+<div class="card">
+
+<div class="card-header bg-primary text-white">
+
+<h4 class="mb-0">
+
+Current Room
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<table class="table table-bordered">
+
+<tr>
+
+<th width="40%">
+
+Room Name
+
+</th>
+
+<td id="displayRoomName">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Room Code
+
+</th>
+
+<td id="displayRoomCode">
+
+-
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Created By
+
+</th>
+
+<td id="displayOwner">
+
+-
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="col-md-6">
+
+<table class="table table-bordered">
+
+<tr>
+
+<th width="40%">
+
+Members
+
+</th>
+
+<td id="displayMembers">
+
+0
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Maximum
+
+</th>
+
+<td id="displayMaxMembers">
+
+0
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>
+
+Status
+
+</th>
+
+<td>
+
+<span
+class="badge bg-success"
+id="roomStatus">
+
+Active
+
+</span>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= ROOM MEMBERS ================= -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-8">
+
+                <div class="card">
+
+                    <div class="card-header d-flex justify-content-between align-items-center">
+
+                        <h4 class="mb-0">
+
+                            Room Members
+
+                        </h4>
+
+                        <span class="badge bg-primary" id="memberCount">
+
+                            0 Members
+
+                        </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>#</th>
+
+                                        <th>Name</th>
+
+                                        <th>Role</th>
+
+                                        <th>Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="memberTable">
+
+                                    <tr>
+
+                                        <td colspan="4" class="text-center text-muted">
+
+                                            No Members Joined
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Invite -->
+
+            <div class="col-lg-4">
+
+                <div class="card h-100">
+
+                    <div class="card-header">
+
+                        <h4 class="mb-0">
+
+                            Invite Friends
+
+                        </h4>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <label class="form-label">
+
+                            Room Code
+
+                        </label>
+
+                        <input
+
+                            type="text"
+
+                            class="form-control mb-3"
+
+                            id="inviteCode"
+
+                            readonly>
+
+                        <div class="d-grid gap-2">
+
+                            <button
+
+                                class="btn btn-primary"
+
+                                id="copyRoomBtn">
+
+                                <i class="bi bi-copy"></i>
+
+                                Copy Code
+
+                            </button>
+
+                            <button
+
+                                class="btn btn-success"
+
+                                id="shareRoomBtn">
+
+                                <i class="bi bi-share-fill"></i>
+
+                                Share Room
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ROOM ACTIVITY ================= -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h4 class="mb-0">
+
+                            Activity Feed
+
+                        </h4>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <ul
+
+                            class="list-group"
+
+                            id="activityFeed">
+
+                            <li class="list-group-item">
+
+                                No Activity Available
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h4 class="mb-0">
+
+                            Notifications
+
+                        </h4>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div id="notificationArea">
+
+                            <div class="alert alert-info">
+
+                                Welcome to CartShare Room.
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ROOM STATISTICS ================= -->
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h4 class="mb-0">
+
+                    Room Statistics
+
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row text-center">
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="border rounded p-3">
+
+                            <i class="bi bi-people-fill fs-1 text-primary"></i>
+
+                            <h3 id="totalMembers">
+
+                                0
+
+                            </h3>
+
+                            <p>
+
+                                Members
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="border rounded p-3">
+
+                            <i class="bi bi-cart-fill fs-1 text-success"></i>
+
+                            <h3 id="totalItems">
+
+                                0
+
+                            </h3>
+
+                            <p>
+
+                                Cart Items
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="border rounded p-3">
+
+                            <i class="bi bi-currency-rupee fs-1 text-warning"></i>
+
+                            <h3>
+
+                                ₹<span id="roomTotal">
+
+                                    0.00
+
+                                </span>
+
+                            </h3>
+
+                            <p>
+
+                                Total Amount
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="border rounded p-3">
+
+                            <i class="bi bi-clock-history fs-1 text-danger"></i>
+
+                            <h3 id="totalActivity">
+
+                                0
+
+                            </h3>
+
+                            <p>
+
+                                Activities
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ROOM SETTINGS ================= -->
+<section class="pb-5">
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    Room Settings
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <button
+                            class="btn btn-primary w-100"
+                            id="refreshRoomBtn">
+                            <i class="bi bi-arrow-clockwise"></i>
+                            Refresh Room
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button
+                            class="btn btn-warning w-100"
+                            id="leaveRoomBtn">
+                            <i class="bi bi-box-arrow-left"></i>
+                            Leave Room
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button
+                            class="btn btn-danger w-100"
+                            id="deleteRoomBtn">
+                            <i class="bi bi-trash-fill"></i>
+                            Delete Room
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TOAST ================= -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div
+        id="liveToast"
+        class="toast"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true">
+        <div class="toast-header">
+            <i class="bi bi-bell-fill text-primary me-2"></i>
+            <strong class="me-auto">
+                CartShare
+            </strong>
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="toast">
+            </button>
+        </div>
+        <div
+            class="toast-body"
+            id="toastMessage">
+            Welcome to your room.
+        </div>
+    </div>
+</div>
+
+<!-- ================= LOADING MODAL ================= -->
+<div
+    class="modal fade"
+    id="loadingModal"
+    tabindex="-1"
+    data-bs-backdrop="static"
+    data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5">
+                <div class="spinner-border text-primary mb-3">
+                </div>
+                <h5>
+                    Loading Room...
+                </h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-dark text-white mt-5">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-6">
+                <h4>
+                    CartShare
+                </h4>
+                <p>
+                    Collaborative Shopping Platform
+                </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <p>
+                    © 2026 CartShare
+                </p>
+                <p>
+
+                        Shop Together. Save Together. 🛒
+
+                    </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Room JS -->
+<script src="js/room.js"></script>
+
+</body>
+</html>

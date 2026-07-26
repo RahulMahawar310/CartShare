@@ -1,0 +1,68 @@
+/* ==========================================================
+   room.css
+   Styles specific to room.html
+   ========================================================== */
+
+/* ---------- Room actions ---------- */
+
+.card-header h4 {
+    font-weight: 700;
+}
+
+#createRoomBtn,
+#joinRoomBtn {
+    border-radius: 12px;
+}
+
+/* ---------- Room details table ---------- */
+
+table.table-bordered th {
+    width: 40%;
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* ---------- Room members ---------- */
+
+#memberTable tr:hover {
+    background-color: rgba(13, 110, 253, 0.04);
+}
+
+#memberCount {
+    font-size: .85rem;
+    padding: 6px 14px;
+}
+
+/* ---------- Invite box ---------- */
+
+#inviteCode {
+    background-color: #f0f3f9;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* ---------- Activity feed ---------- */
+
+#activityFeed .list-group-item {
+    border-left: 3px solid var(--cs-primary);
+}
+
+/* ---------- Room statistics ---------- */
+
+.border.rounded {
+    transition: transform .2s ease, box-shadow .2s ease;
+    background-color: #fff;
+}
+
+.border.rounded:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+}
+
+/* ---------- Room settings ---------- */
+
+#refreshRoomBtn,
+#leaveRoomBtn,
+#deleteRoomBtn {
+    border-radius: 12px;
+}

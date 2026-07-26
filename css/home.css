@@ -1,0 +1,82 @@
+/* ==========================================================
+   home.css
+   Styles specific to index.html (landing page)
+   ========================================================== */
+
+.hero-section {
+    background: linear-gradient(135deg, #eaf1ff 0%, #f5f7fb 100%);
+}
+
+.hero-section h1 {
+    line-height: 1.25;
+}
+
+.hero-section .lead {
+    color: #5a6472;
+}
+
+.hero-image {
+    max-height: 380px;
+    filter: drop-shadow(0 12px 20px rgba(13, 110, 253, 0.15));
+}
+
+/* ---------- Features ---------- */
+
+.features {
+    background-color: #fff;
+}
+
+.feature-card {
+    border-radius: 15px;
+    padding: 10px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .1);
+}
+
+.feature-icon {
+    font-size: 2.6rem;
+    color: var(--cs-primary);
+}
+
+.feature-card h4 {
+    font-weight: 700;
+}
+
+/* ---------- CTA ---------- */
+
+.cta-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: #fff;
+    border-radius: 20px;
+    margin: 40px 15px;
+    padding: 50px 20px;
+}
+
+.cta-section h2 {
+    color: #fff;
+}
+
+.cta-section .lead {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.cta-section .btn-primary {
+    background-color: #fff;
+    color: var(--cs-primary);
+    border: none;
+    font-weight: 700;
+}
+
+.cta-section .btn-primary:hover {
+    background-color: #eaf1ff;
+}
+
+@media (max-width: 991px) {
+    .hero-image {
+        max-height: 260px;
+    }
+}
